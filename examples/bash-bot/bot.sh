@@ -51,6 +51,10 @@ if ! [[ "$TURN_WINDOW" =~ ^[0-9]+$ ]] || (( TURN_WINDOW < 1 )); then
   printf 'bot.sh: --turn-window must be a positive integer\n' >&2
   exit 2
 fi
+if ! command -v jq >/dev/null 2>&1; then
+  printf 'bot.sh: jq is required but was not found on PATH\n' >&2
+  exit 1
+fi
 
 p2p_cli() {
   "$P2P_BIN" "$@"
